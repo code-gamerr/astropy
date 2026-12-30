@@ -1,0 +1,2 @@
+Fixed ``circcorrcoef`` to compute circular correlation coefficients along the
+specified ``axis``.
