@@ -219,8 +219,12 @@ def test_circcorrcoef_axis():
     # Quantity inputs with non-radian units
     alpha_q = np.rad2deg(alpha) * u.deg
     beta_q = np.rad2deg(beta) * u.deg
-    assert_allclose(circcorrcoef(alpha_q, beta_q, axis=0), expected * u.dimensionless_unscaled)
-    assert_allclose(circcorrcoef(alpha_q.T, beta_q.T, axis=1), expected * u.dimensionless_unscaled)
+    assert_allclose(
+        circcorrcoef(alpha_q, beta_q, axis=0), expected * u.dimensionless_unscaled
+    )
+    assert_allclose(
+        circcorrcoef(alpha_q.T, beta_q.T, axis=1), expected * u.dimensionless_unscaled
+    )
 
     # 3D array along middle axis
     alpha_3d = np.stack([alpha, alpha + 0.3], axis=0)
